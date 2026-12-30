@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Eswar Vision Tree Eye Care Center - Online Eye Check & Opticals</title>
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --secondary: #00a896;
+            --light: #f4f7f6;
+            --dark: #222;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background-color: var(--light); color: var(--dark); }
+        header {
+            background: linear-gradient(135deg, var(--primary), #1b6ca8);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.5px; }
+        header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.9; }
+        .container { max-width: 800px; margin: 20px auto; padding: 15px; }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h2 { color: var(--primary); margin-top: 0; border-bottom: 2px solid var(--light); padding-bottom: 10px; font-size: 1.25rem; }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+            margin: 5px 0;
+            width: 100%;
+        }
+        .btn:hover { background: #09355c; }
+        .btn-green { background: #25D366; font-weight: bold; }
+        .btn-green:hover { background: #1ebe5d; }
+        .hidden { display: none; }
+        .chart-box {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            user-select: none;
+        }
+        #optotype { font-weight: bold; color: #000; transition: transform 0.2s, font-size 0.2s; }
+        .controls { display: grid; grid-template-columns: repeat(3, 65px); gap: 10px; justify-content: center; margin: 15px 0; }
+        .dir-btn { padding: 15px; font-size: 1.2rem; background: var(--light); border: 1px solid #ccc; border-radius: 8px; cursor: pointer; }
+        .dir-btn:active { background: var(--secondary); color: white; }
+        .frames-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .frame-item {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .frame-item.selected { border-color: var(--secondary); background: #eefaf8; }
+        .frame-icon { font-size: 2.5rem; margin-bottom: 8px; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        .disclaimer { font-size: 0.85rem; color: #666; background: #fff8e1; padding: 10px; border-left: 4px solid #ffb300; border-radius: 4px; }
+        .badge { background: var(--secondary); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SAI ESWAR VISION TREE EYE CARE CENTER</h1>
+    <p>Online Vision Screening & Custom Optical Store</p>
+</header>
+
+<div class="container">
+    <div id="step-intro" class="card">
+        <h2>Step 1: Online Eye Check-up Instructions</h2>
+        <ul>
+            <li>Hold your phone away from your face at an <strong>arm's length (~50–60 cm)</strong>.</li>
+            <li>Keep your screen brightness at <strong>100%</strong>.</li>
+            <li>If you already wear glasses, test <strong>with them on</strong> first.</li>
+            <li>Cover one eye gently with your palm without pressing it.</li>
+        </ul>
+        <div class="disclaimer">
+            <strong>Medical Notice:</strong> This online screening estimates visual acuity. Final lens power will be verified by our Optometrist at <strong>Sai Eswar Vision Tree Eye Care Center</strong>.
+        </div>
+        <br>
+        <button class="btn" onclick="startTest('Right Eye')">Start Check-up (Cover Left Eye)</button>
+    </div>
+
+    <div id="step-test" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="border:none; margin:0;">Testing: <span id="current-eye" class="badge">Right Eye</span></h2>
+            <span id="level-indicator">Level 1 / 6</span>
+        </div>
+        <p>Which direction are the legs of the letter <strong>"E"</strong> pointing?</p>
+        <div class="chart-box">
+            <div id="optotype">E</div>
+        </div>
+        <div class="controls">
+            <div></div>
+            <button class="dir-btn" onclick="checkAnswer('UP')">⬆️</button>
+            <div></div>
+            <button class="dir-btn" onclick="checkAnswer('LEFT')">⬅️</button>
+            <button class="dir-btn" onclick="checkAnswer('CANT_SEE')" style="font-size:0.8rem;">Blur</button>
+            <button class="dir-btn" onclick="checkAnswer('RIGHT')">➡️</button>
+            <div></div>
+            <button class="dir-btn" onclick="checkAnswer('DOWN')">⬇️</button>
+            <div></div>
+        </div>
+    </div>
+
+    <div id="step-store" class="card hidden">
+        <h2>Step 2: Screening Report & Select Spectacles</h2>
+        <div style="background: var(--light); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <p style="margin:5px 0;"><strong>Right Eye Acuity:</strong> <span id="res-right" style="color:var(--primary); font-weight:bold;">-</span></p>
+            <p style="margin:5px 0;"><strong>Left Eye Acuity:</strong> <span id="res-left" style="color:var(--primary); font-weight:bold;">-</span></p>
+            <p style="margin:5px 0; font-size:0.85rem; color:#555;">*Our Optometrist will review this score and call you to confirm exact Rx power.</p>
+        </div>
+
+        <h3>1. Choose Your Frame Style</h3>
+        <div class="frames-grid">
+            <div class="frame-item selected" onclick="selectFrame(this, 'Classic Rectangle Full-Rim (₹999)')">
+                <div class="frame-icon">👓</div>
+                <strong>Classic Rectangle</strong>
+                <p>Full-Rim Acetate • ₹999</p>
+            </div>
+            <div class="frame-item" onclick="selectFrame(this, 'Featherlight Rimless Titanium (₹1,899)')">
+                <div class="frame-icon">🕶️</div>
+                <strong>Rimless Titanium</strong>
+                <p>Ultra-Light • ₹1,899</p>
+            </div>
+            <div class="frame-item" onclick="selectFrame(this, 'Round Retro Metal (₹1,299)')">
+                <div class="frame-icon">🤓</div>
+                <strong>Round Retro Metal</strong>
+                <p>Unisex Stylish • ₹1,299</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top:20px;">2. Select Lens Coating</h3>
+        <select id="lens-type">
+            <option value="Blue-Cut Computer Protection (+₹600)">Blue-Cut Computer Protection (+₹600)</option>
+            <option value="Anti-Glare Clear Lens (+₹400)">Anti-Glare Clear Lens (+₹400)</option>
+            <option value="Photochromic / Day-Night (+₹1,200)">Photochromic / Day-Night (+₹1,200)</option>
+            <option value="Standard Single Vision (Included)">Standard Single Vision (Included)</option>
+        </select>
+
+        <h3>3. Patient Details</h3>
+        <input type="text" id="patient-name" placeholder="Patient Full Name" required>
+        <input type="tel" id="patient-phone" placeholder="Mobile Number" required>
+        <input type="text" id="patient-address" placeholder="Delivery Address / Area" required>
+        <input type="text" id="old-power" placeholder="Existing Glasses Power (Optional)">
+
+        <button class="btn btn-green" style="font-size:1.1rem;" onclick="sendOrderWhatsApp()">
+            📲 Send Eye Report & Order via WhatsApp
+        </button>
+    </div>
+</div>
+
+<script>
+    const SHOP_WHATSAPP_NUMBER = "919966610068"; 
+    const levels = [
+        { acuity: "6/60 (Needs Strong Correction)", size: 90 },
+        { acuity: "6/36 (Moderate Power)", size: 65 },
+        { acuity: "6/24 (Mild-Moderate Power)", size: 45 },
+        { acuity: "6/18 (Mild Power)", size: 30 },
+        { acuity: "6/12 (Slight Blur)", size: 20 },
+        { acuity: "6/6 (Normal Clear Vision)", size: 12 }
+    ];
+    const directions = ["UP", "DOWN", "LEFT", "RIGHT"];
+    const rotations = { "RIGHT": 0, "DOWN": 90, "LEFT": 180, "UP": 270 };
+
+    let currentEye = "Right Eye";
+    let currentLevel = 0;
+    let currentDir = "RIGHT";
+    let results = { "Right Eye": "6/60 (Needs Strong Correction)", "Left Eye": "6/60 (Needs Strong Correction)" };
+    let selectedFrame = "Classic Rectangle Full-Rim (₹999)";
+
+    function startTest(eye) {
+        currentEye = eye;
+        currentLevel = 0;
+        document.getElementById("step-intro").classList.add("hidden");
+        document.getElementById("step-test").classList.remove("hidden");
+        document.getElementById("current-eye").innerText = eye;
+        renderOptotype();
+    }
+
+    function renderOptotype() {
+        document.getElementById("level-indicator").innerText = `Level ${currentLevel + 1} / ${levels.length}`;
+        currentDir = directions[Math.floor(Math.random() * directions.length)];
+        const opt = document.getElementById("optotype");
+        opt.style.fontSize = levels[currentLevel].size + "px";
+        opt.style.transform = `rotate(${rotations[currentDir]}deg)`;
+    }
+
+    function checkAnswer(ans) {
+        if (ans === currentDir) {
+            results[currentEye] = levels[currentLevel].acuity;
+            currentLevel++;
+            if (currentLevel < levels.length) {
+                renderOptotype();
+            } else {
+                finishEyeTest();
+            }
+        } else {
+            finishEyeTest();
+        }
+    }
+
+    function finishEyeTest() {
+        if (currentEye === "Right Eye") {
+            alert("Right Eye check complete! Now gently cover your RIGHT eye and test your LEFT eye.");
+            startTest("Left Eye");
+        } else {
+            document.getElementById("step-test").classList.add("hidden");
+            document.getElementById("step-store").classList.remove("hidden");
+            document.getElementById("res-right").innerText = results["Right Eye"];
+            document.getElementById("res-left").innerText = results["Left Eye"];
+        }
+    }
+
+    function selectFrame(el, frameName) {
+        document.querySelectorAll(".frame-item").forEach(item => item.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedFrame = frameName;
+    }
+
+    function sendOrderWhatsApp() {
+        const name = document.getElementById("patient-name").value.trim();
+        const phone = document.getElementById("patient-phone").value.trim();
+        const address = document.getElementById("patient-address").value.trim();
+        const oldPower = document.getElementById("old-power").value.trim() || "Not provided";
+        const lens = document.getElementById("lens-type").value;
+
+        if (!name || !phone) {
+            alert("Please enter Patient Name and Mobile Number.");
+            return;
+        }
+
+        const msg = `*SAI ESWAR VISION TREE EYE CARE CENTER*%0A` +
+                    `----------------------------------%0A` +
+                    `*Patient:* ${name}%0A` +
+                    `*Phone:* ${phone}%0A` +
+                    `*Address:* ${address}%0A%0A` +
+                    `*--- Online Eye Check Report ---*%0A` +
+                    `*Right Eye:* ${results["Right Eye"]}%0A` +
+                    `*Left Eye:* ${results["Left Eye"]}%0A` +
+                    `*Old Power:* ${oldPower}%0A%0A` +
+                    `*--- Selected Spectacles ---*%0A` +
+                    `*Frame:* ${selectedFrame}%0A` +
+                    `*Lens:* ${lens}`;
+
+        window.open(`https://wa.me{SHOP_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+</script>
+</body>
+</html>
